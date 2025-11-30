@@ -1,0 +1,14 @@
+services:
+  web:
+    image: httpd
+    restart: always
+    ports:
+      - 80:80
+    volumes:
+      - ./dist:/usr/local/apache2/htdocs
+    networks:
+      - minha-rede
+
+networks:
+  minha-rede:
+    driver: bridge
